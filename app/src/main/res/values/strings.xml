@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">TaskManager</string>
+    <string name="my_tasks">My Tasks</string>
+    <string name="default_task_count">0</string>
+    <string name="tasks_label">Tasks</string>
+    <string name="date_placeholder">Date</string>
+    <string name="add_task_content_description">Add new task</string>
+    <string name="add_new_task_title">Add New Task</string>
+    <string name="task_title_hint">Task Title</string>
+    <string name="task_description_hint">Task Description</string>
+    <string name="select_priority_label">Select Priority</string>
+    <string name="save_task_button">Save Task</string>
 </resources>

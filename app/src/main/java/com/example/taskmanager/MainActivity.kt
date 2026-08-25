@@ -1,16 +1,15 @@
 package com.example.taskmanager
 
+import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.widget.*
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 
 class MainActivity : AppCompatActivity() {
-
-    private val taskList = mutableListOf<Task>()
-    private lateinit var adapter: TaskAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,52 +19,27 @@ class MainActivity : AppCompatActivity() {
         val etDescription = findViewById<EditText>(R.id.etDescription)
         val spinnerPriority = findViewById<Spinner>(R.id.spinnerPriority)
         val btnAddTask = findViewById<Button>(R.id.btnAddTask)
-        val rvTasks = findViewById<RecyclerView>(R.id.rvTasks)
-        val tvEmptyState = findViewById<TextView>(R.id.tvEmptyState)
 
-        // Setup Spinner options
         val priorities = arrayOf("Low", "Medium", "High")
-        spinnerPriority.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, priorities)
+        val spinnerAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, priorities)
+        spinnerPriority?.adapter = spinnerAdapter
 
-        // Setup RecyclerView
-        adapter = TaskAdapter(taskList) { updateEmptyState(tvEmptyState, rvTasks) }
-        rvTasks.adapter = adapter
-        rvTasks.layoutManager = LinearLayoutManager(this)
+        btnAddTask?.setOnClickListener {
+            val title = etTitle?.text?.toString()?.trim() ?: ""
+            val description = etDescription?.text?.toString()?.trim() ?: ""
+            val priority = spinnerPriority?.selectedItem?.toString() ?: "Low"
 
-        updateEmptyState(tvEmptyState, rvTasks)
-
-        // Add Task Click Listener
-        btnAddTask.setOnClickListener {
-            val title = etTitle.text.toString().trim()
-            val description = etDescription.text.toString().trim()
-            val priority = spinnerPriority.selectedItem.toString()
-
-            // Basic Validation
             if (title.isEmpty()) {
-                Toast.makeText(this, "Task title cannot be empty!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Please enter a task title", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            val newTask = Task(title = title, description = description, priority = priority)
-            taskList.add(newTask)
-            adapter.notifyItemInserted(taskList.size - 1)
-
-            // Clear inputs
-            etTitle.text.clear()
-            etDescription.text.clear()
-            spinnerPriority.setSelection(0)
-
-            updateEmptyState(tvEmptyState, rvTasks)
-        }
-    }
-
-    private fun updateEmptyState(tvEmptyState: TextView, rvTasks: RecyclerView) {
-        if (taskList.isEmpty()) {
-            tvEmptyState.visibility = View.VISIBLE
-            rvTasks.visibility = View.GONE
-        } else {
-            tvEmptyState.visibility = View.GONE
-            rvTasks.visibility = View.VISIBLE
+            val resultIntent = Intent()
+            resultIntent.putExtra("title", title)
+            resultIntent.putExtra("desc", description)
+            resultIntent.putExtra("priority", priority)
+            setResult(RESULT_OK, resultIntent)
+            finish()
         }
     }
 }
