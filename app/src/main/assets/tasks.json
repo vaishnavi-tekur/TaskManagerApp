@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Complete Project Proposal",
+    "description": "Finalize the draft for the TaskManager project and send it to the team.",
+    "priority": "High"
+  },
+  {
+    "title": "Buy Groceries",
+    "description": "Milk, Eggs, Bread, and Fruits.",
+    "priority": "Medium"
+  },
+  {
+    "title": "Workout",
+    "description": "Morning cardio and strength training.",
+    "priority": "Low"
+  },
+  {
+    "title": "Call Mom",
+    "description": "Catch up with family in the evening.",
+    "priority": "Medium"
+  }
+]

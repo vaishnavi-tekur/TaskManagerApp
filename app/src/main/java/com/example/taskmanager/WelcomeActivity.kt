@@ -36,7 +36,13 @@ class WelcomeActivity : AppCompatActivity() {
 
         tvTaskCount.text = taskList.size.toString()
 
-        adapter = TaskAdapter(taskList)
+        adapter = TaskAdapter(taskList) { position ->
+            if (position != RecyclerView.NO_POSITION) {
+                taskList.removeAt(position)
+                adapter.notifyItemRemoved(position)
+                tvTaskCount.text = taskList.size.toString()
+            }
+        }
         rvTasks.layoutManager = LinearLayoutManager(this)
         rvTasks.adapter = adapter
 
